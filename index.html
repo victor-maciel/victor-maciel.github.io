@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victor Maciel — Desenvolvedor Backend Java</title>
+<meta name="description" content="Victor Maciel, desenvolvedor backend Java em Campina Grande. Microsserviços, APIs REST, processamento em lote e mensageria com Spring Boot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1330);--ink:light-dark(#0f1a3d,#e8edff);--soft:light-dark(#4a5680,#a9b4dc);--cob:light-dark(#1b3fcc,#2448d8);--sky:light-dark(#e3eaff,#141e47);--line:light-dark(#d3dcf5,#26326a);--coral:light-dark(#e8452c,#ff6a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:118%;font-weight:760;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,48px);max-width:18ch}
+a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(64px,9vw,112px) 0}
+p{margin:0 0 1em;max-width:66ch}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.mark{white-space:nowrap;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:18px;text-decoration:none}
+nav{display:flex;gap:clamp(12px,2.4vw,28px);font-size:15px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover{color:var(--cob)}
+@media(max-width:560px){nav a.opt{display:none}nav{gap:14px;font-size:14px;flex-wrap:nowrap}.job small{flex-direction:column;gap:2px}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="mark" href="#topo">Victor Maciel</a>
+    <nav aria-label="Seções">
+      <a href="#producao">Em produção</a>
+      <a class="opt" href="#projetos">Projetos</a>
+      <a class="opt" href="#trajetoria">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:calc(100svh - 64px)}
+.hero .txt{padding:clamp(48px,7vw,96px) clamp(16px,4vw,56px) clamp(48px,6vw,80px) max(clamp(16px,4vw,40px),calc((100vw - 1240px)/2 + 40px));display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(40px,5.6vw,72px);font-stretch:112%;max-width:13ch;margin-bottom:28px}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:44ch}
+.where{font-size:15px;color:var(--soft);margin-top:4px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--cob);border-color:var(--cob);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.console{background:var(--cob);color:#fff;padding:clamp(32px,5vw,72px) clamp(16px,4vw,56px);display:flex;flex-direction:column;justify-content:center;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.console .head{display:flex;justify-content:space-between;gap:12px;font-size:14px;opacity:.8;margin-bottom:26px;flex-wrap:wrap}
+.job{padding:16px 0;border-top:1px solid rgba(255,255,255,.22)}
+.job:last-of-type{border-bottom:1px solid rgba(255,255,255,.22)}
+.job .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.job b{font-family:Archivo,sans-serif;font-stretch:110%;font-weight:700;font-size:clamp(17px,1.6vw,20px)}
+.job .n{font-size:clamp(20px,2.2vw,28px);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.job .bar{height:6px;background:rgba(255,255,255,.18);margin:12px 0 8px;border-radius:3px;overflow:hidden}
+.job .bar i{display:block;height:100%;width:0;background:#fff;border-radius:3px}
+.job.done .bar i{background:var(--coral)}
+.job small{display:flex;justify-content:space-between;gap:12px;font-size:13px;opacity:.85;flex-wrap:wrap}
+.job .st{opacity:0;transition:opacity .3s}
+.job.done .st{opacity:1}
+.console .foot{font-size:13px;opacity:.7;margin-top:22px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.hero .txt{padding-left:clamp(16px,4vw,40px)}}
+</style>
+<main id="topo">
+<div class="hero">
+  <div class="txt">
+    <h1>Sistemas backend que tiram trabalho manual das pessoas.</h1>
+    <p class="lede">Sou desenvolvedor Java há 5 anos na Unimed Campina Grande. Construo microsserviços, APIs REST e rotinas em lote que trocam planilhas, envios um a um e pedidos ao DBA por processos automáticos.</p>
+    <p class="where">Campina Grande, PB. Java 8, 17 e 21 com Spring Boot, Oracle e PL/SQL.</p>
+    <div class="ctas">
+      <a class="btn main" href="#producao">Ver o que está em produção</a>
+      <a class="btn" href="https://github.com/victor-maciel">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/victor-maciel-dev/">LinkedIn</a>
+    </div>
+  </div>
+  <div class="console" aria-label="Volumes processados pelos sistemas em produção">
+    <div class="head"><span>unimed-cg / jobs em produção</span><span id="clock">executando…</span></div>
+    <div id="jobs"></div>
+    <p class="foot">Volumes reais por execução ou migração, nos sistemas que desenvolvi.</p>
+  </div>
+</div>
+</main>
+
+<style>
+#producao{background:var(--sky)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:48px}
+.sec-head p{color:var(--soft);margin:0}
+.case{border-top:2px solid var(--ink)}
+.case:last-child{border-bottom:2px solid var(--ink)}
+.case summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;gap:16px 32px;align-items:center;padding:26px 0;min-height:44px}
+.case summary::-webkit-details-marker{display:none}
+.case h3{font-size:clamp(22px,2.6vw,30px)}
+.case .k{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:700;font-size:clamp(18px,2vw,24px);color:var(--cob)}
+.case .tg{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:22px;line-height:1;transition:transform .25s}
+.case[open] .tg{transform:rotate(45deg);background:var(--ink);color:var(--bg)}
+.case .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;padding:0 0 32px}
+.case .body h4{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--soft)}
+.case .body p{margin:0}
+.case .stack{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.more{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 40px;font-size:16px}
+.more p{margin:0;padding-left:16px;border-left:3px solid var(--cob)}
+@media(max-width:760px){.sec-head,.case .body{grid-template-columns:1fr}.case summary{grid-template-columns:minmax(0,1fr) 44px}.case .k{grid-row:2;grid-column:1}}
+</style>
+<section id="producao">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>O que está rodando em produção</h2>
+      <p>Sistemas que desenvolvi para a Unimed Campina Grande, em arquitetura de microsserviços. Abra cada um para ver como era antes e o que mudou.</p>
+    </div>
+    <div id="cases"></div>
+    <div class="more">
+      <p>Autenticação e autorização com Spring Security e MFA via Azure AD (Microsoft Entra ID) nas APIs consumidas pela empresa.</p>
+      <p>Integração ao SharePoint (Microsoft 365) e dashboards em tempo real com Webhooks do Amplifique.me, Thymeleaf e Bootstrap.</p>
+      <p>Modernização de aplicações de Java 8 para Java 17 e 21, com testes em JUnit 5, auditoria, logs de acesso e monitoramento.</p>
+      <p>Consultas e relatórios em PL/SQL para o que o sistema de gestão de saúde não consegue gerar, e Instruções de Trabalho para os key-users.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 56px;align-items:start;padding:40px 0 56px;border-bottom:1px solid var(--line)}
+.feat h3{font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
+.feat p{color:var(--soft)}
+.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+.flow li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:14px 0;position:relative}
+.flow li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--cob);color:#fff;display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:700}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:21px;top:58px;bottom:-14px;width:2px;background:var(--line)}
+.flow b{display:block;font-weight:600}
+.flow span{color:var(--soft);font-size:16px}
+.topic{font-family:"IBM Plex Mono",monospace;font-size:14px;background:var(--sky);padding:1px 6px;border-radius:4px;color:var(--cob)}
+.repos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.repo{padding:28px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.repo h3{font-size:24px}
+.repo h3 a{text-decoration:none}
+.repo h3 a:hover{color:var(--cob);text-decoration:underline}
+.repo p{color:var(--soft);margin:0}
+.repo .lang{font-size:14px;color:var(--soft)}
+.repo .lang i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.gh{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--cob)}
+@media(max-width:820px){.feat,.repos{grid-template-columns:1fr}}
+</style>
+<section id="projetos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Projetos abertos no GitHub</h2>
+      <p>Laboratórios onde estudo o que ainda não uso no trabalho, como Kafka e Docker, e alguns projetos por gosto.</p>
+    </div>
+    <article class="feat">
+      <div>
+        <h3>pedido-estoque-lab-kafka</h3>
+        <p>Dois microsserviços Spring Boot que conversam só por eventos no Apache Kafka. A API de Pedidos registra o pedido e a API de Estoque decide, de forma assíncrona, se ele é aprovado.</p>
+        <p>O consumidor é idempotente: se o mesmo evento chegar duas vezes, o estoque não baixa duas vezes. A resposta só é publicada depois que a transação do banco termina.</p>
+        <div class="stack" style="display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px">
+          <span class="chip">Java 21</span><span class="chip">Spring Boot 3.5</span><span class="chip">Spring Kafka</span><span class="chip">PostgreSQL</span><span class="chip">Flyway</span><span class="chip">MapStruct</span><span class="chip">OpenAPI</span>
+        </div>
+        <a class="gh" href="https://github.com/victor-maciel/pedido-estoque-lab-kafka">Ver o código no GitHub</a>
+      </div>
+      <ol class="flow" aria-label="Fluxo de um pedido">
+        <li><div><b>Pedido criado como pendente</b><span>POST /pedidos grava o pedido e publica em <code class="topic">pedido-criado</code>.</span></div></li>
+        <li><div><b>Estoque confere se já processou</b><span>Um registro por pedido evita baixa em dobro quando a mensagem se repete.</span></div></li>
+        <li><div><b>Baixa ou rejeição com motivo</b><span>Sem produto ou sem saldo, o pedido é rejeitado; com saldo, o estoque baixa na mesma transação.</span></div></li>
+        <li><div><b>Status volta para Pedidos</b><span>O resultado sai em <code class="topic">pedido-processado</code> e o pedido vira aprovado ou rejeitado.</span></div></li>
+      </ol>
+    </article>
+    <div class="repos" id="repos"></div>
+  </div>
+</section>
+
+<style>
+#ia{background:var(--cob);color:#fff}
+#ia h2{max-width:20ch}
+#ia .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;margin-top:40px}
+#ia p{color:#fff;opacity:.9}
+#ia ul{margin:0;padding:0;list-style:none}
+#ia li{padding:14px 0;border-top:1px solid rgba(255,255,255,.25);display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:16px}
+#ia li b{font-family:Archivo,sans-serif;font-stretch:115%}
+@media(max-width:760px){#ia .cols{grid-template-columns:1fr}#ia li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section id="ia">
+  <div class="wrap">
+    <h2>Como uso IA para desenvolver</h2>
+    <div class="cols">
+      <div>
+        <p>Trabalho com desenvolvimento orientado a especificações (Spec-Driven Development): primeiro a especificação, depois o código gerado e revisado em cima dela.</p>
+        <p>Criei um modelo reutilizável que analisa cada projeto, front-end ou back-end, e configura sozinho as skills e regras que fazem sentido para ele.</p>
+      </div>
+      <ul>
+        <li><b>Regras</b><span>Padrões do time escritos para o assistente seguir em todo projeto.</span></li>
+        <li><b>Agentes</b><span>Papéis separados para planejar, implementar e revisar.</span></li>
+        <li><b>Skills</b><span>Procedimentos prontos para tarefas que se repetem.</span></li>
+        <li><b>Hooks</b><span>Verificações automáticas antes e depois de cada ação.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px 56px}
+.skills h3{font-size:20px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.skills ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.skills li{font-size:15px;padding:6px 12px;border-radius:999px;background:var(--sky)}
+.skills li.k{background:var(--cob);color:#fff}
+</style>
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ferramentas do dia a dia</h2>
+      <p>Em azul, o que uso em produção todos os dias.</p>
+    </div>
+    <div class="skills" id="skills"></div>
+  </div>
+</section>
+
+<style>
+#trajetoria{background:var(--sky)}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.tl li{padding:28px 24px 0 0;position:relative;border-top:2px solid var(--ink)}
+.tl li::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.tl li.now::before{background:var(--coral);border-color:var(--coral)}
+.tl time{font-family:Archivo,sans-serif;font-stretch:120%;font-weight:700;font-size:15px;color:var(--cob)}
+.tl h3{font-size:22px;margin:6px 0 10px}
+.tl p{font-size:16px;color:var(--soft)}
+@media(max-width:820px){.tl{grid-template-columns:1fr}.tl li{border-top:0;border-left:2px solid var(--ink);padding:0 0 32px 28px}.tl li::before{top:2px;left:-9px}}
+</style>
+<section id="trajetoria">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Trajetória</h2>
+      <p>De processos e suporte para o desenvolvimento, sempre na mesma região e perto de quem usa o sistema.</p>
+    </div>
+    <ol class="tl">
+      <li><time>2017 – 2018</time><h3>Trainee de Processos</h3><p>UNIFACISA. Mapeei a jornada de ingresso do aluno, da busca no Google ao primeiro dia de aula. O mapeamento segue em uso.</p></li>
+      <li><time>2018 – 2021</time><h3>Técnico em Informática</h3><p>Unimed Campina Grande. Cerca de 60 chamados por mês no GLPI e 10 Instruções de Trabalho para o time de infraestrutura.</p></li>
+      <li><time>2021</time><h3>Bacharel em Sistemas de Informação</h3><p>Centro Universitário UNIFACISA, de 2016 a 2021.</p></li>
+      <li class="now"><time>2021 – hoje</time><h3>Desenvolvedor Fullstack, foco em backend</h3><p>Unimed Campina Grande. Microsserviços, integrações e processamento em lote com Java e Spring.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+footer{padding:clamp(64px,9vw,112px) 0 40px}
+footer h2{max-width:none;font-size:clamp(32px,5vw,56px)}
+.mail{display:inline-block;margin:24px 0 32px;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:700;font-size:clamp(22px,4.4vw,52px);color:var(--cob);overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.fine{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer id="contato">
+  <div class="wrap">
+    <h2>Vamos conversar sobre backend?</h2>
+    <a class="mail" href="mailto:vrvmaciel@gmail.com">vrvmaciel@gmail.com</a>
+    <div class="links">
+      <a class="btn main" href="https://www.linkedin.com/in/victor-maciel-dev/">LinkedIn</a>
+      <a class="btn" href="https://github.com/victor-maciel">GitHub</a>
+    </div>
+    <div class="fine"><span>Victor Ranniere Vieira Maciel</span><span>Campina Grande, Paraíba</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const jobs=[
+  {t:'Campanha WhatsApp',n:40000,u:'clientes',a:'antes: envio manual, um a um',d:'< 3 h'},
+  {t:'Exportação para auditoria',n:800000,u:'registros',a:'antes: extração pelo DBA',d:'CSV no SharePoint'},
+  {t:'Migração DocuSign',n:50000,u:'documentos',a:'para o SharePoint',d:'backup contínuo'},
+  {t:'Boletos por e-mail',n:20000,u:'boletos',a:'antes: totem ou portal',d:'criptografados'}
+];
+const fmt=v=>v.toLocaleString('pt-BR');
+const J=document.getElementById('jobs');
+J.innerHTML=jobs.map((j,i)=>`<div class="job" id="j${i}"><div class="row"><b>${j.t}</b><span class="n"><span class="c">0</span> ${j.u}</span></div><div class="bar"><i></i></div><small><span>${j.a}</span><span class="st">concluído: ${j.d}</span></small></div>`).join('');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clock=document.getElementById('clock');
+const finish=()=>{clock.textContent='4 de 4 concluídos'};
+if(reduce){jobs.forEach((j,i)=>{const e=document.getElementById('j'+i);e.classList.add('done');e.querySelector('.c').textContent=fmt(j.n);e.querySelector('i').style.width='100%'});finish()}
+else{
+  const dur=1100,gap=380;
+  jobs.forEach((j,i)=>{
+    const e=document.getElementById('j'+i),c=e.querySelector('.c'),bar=e.querySelector('i');
+    setTimeout(()=>{
+      const t0=performance.now();
+      const step=now=>{const p=Math.min(1,(now-t0)/dur),q=1-(1-p)**3;c.textContent=fmt(Math.round(j.n*q));bar.style.width=(q*100)+'%';
+        if(p<1)requestAnimationFrame(step);else{e.classList.add('done');if(i===jobs.length-1)finish()}};
+      requestAnimationFrame(step);
+    },300+i*gap);
+  });
+}
+
+const cases=[
+  {t:'Envio em massa via WhatsApp',k:'40 mil clientes em menos de 3 h',a:'As mensagens eram salvas e enviadas manualmente, uma a uma, e só chegavam a poucos clientes.',d:'Processamento assíncrono com acompanhamento em tempo real. A campanha chega a todos os clientes com número válido cadastrado.',s:['Java','Spring Boot','Processamento assíncrono','Oracle']},
+  {t:'Exportação para auditoria',k:'cerca de 800 mil registros por pedido',a:'A auditoria pedia os dados e um DBA parava o que estava fazendo para extrair à mão.',d:'A própria auditoria informa o período. O CSV é gerado em lote, salvo no SharePoint e o link chega por e-mail ao solicitante.',s:['Spring Batch','SharePoint','Oracle','E-mail']},
+  {t:'Integração DocuSign para SharePoint',k:'50 mil documentos migrados',a:'Os documentos assinados ficavam só na plataforma de assinatura, sem cópia da empresa.',d:'Serviço de integração que migrou todo o acervo e passou a fazer o backup de cada nova assinatura automaticamente.',s:['DocuSign API','SharePoint','Spring Boot']},
+  {t:'Boletos por e-mail',k:'cerca de 20 mil boletos por envio',a:'Para emitir o boleto, o cliente precisava entrar na plataforma ou ir até um totem presencial.',d:'Geração e envio automático de boletos criptografados, com mensagens personalizadas para cada cliente.',s:['Java','Spring Boot','Criptografia de PDF','E-mail']},
+  {t:'Contracheques',k:'cada colaborador baixa o seu PDF',a:'O Departamento Pessoal enviava os contracheques individualmente.',d:'O DP importa o arquivo do sistema Senior, o microsserviço processa e grava os dados, e outra API com front-end entrega o PDF gerado com JasperReports.',s:['Microsserviço','JasperReports','Spring Security','Oracle']}
+];
+document.getElementById('cases').innerHTML=cases.map(c=>`<details class="case"><summary><h3>${c.t}</h3><span class="k">${c.k}</span><span class="tg" aria-hidden="true">+</span></summary><div class="body"><div><h4>Como era</h4><p>${c.a}</p></div><div><h4>Como ficou</h4><p>${c.d}</p></div><div class="stack">${c.s.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div></details>`).join('');
+
+const repos=[
+  {n:'backend-lab',d:'Infraestrutura reutilizável com Docker Compose num servidor caseiro: PostgreSQL 17, Kafka em modo KRaft, Redis, pgAdmin e Kafbat UI, com scripts e Makefile para subir tudo de uma vez.',l:'Shell',c:'#89e051'},
+  {n:'api-eventos',d:'API REST de eventos e cupons de desconto, com upload de imagens para o AWS S3, filtros por cidade, data e título, paginação e migrações Flyway.',l:'Java',c:'#b07219'},
+  {n:'metal-warriors-robocode',d:'Seis robôs para o Robocode que imitam o estilo de cada mech do jogo Metal Warriors, de SNES: ritmo, alcance, tipo de ataque e fraquezas.',l:'Java',c:'#b07219'},
+  {n:'t95-cleanyourtvbox',d:'Prompts para um assistente de IA com terminal conter o malware de fábrica de TV boxes T95, limpar apps e trocar a tela inicial.',l:'Markdown',c:'#5b6b9a'}
+];
+document.getElementById('repos').innerHTML=repos.map(r=>`<article class="repo"><h3><a href="https://github.com/victor-maciel/${r.n}">${r.n}</a></h3><p>${r.d}</p><span class="lang"><i style="background:${r.c}"></i>${r.l}</span></article>`).join('');
+
+const sk=[
+  {t:'Back-end',k:['Java 8, 17 e 21','Spring Boot','Spring Data JPA','Spring Security','Spring Batch','APIs REST','Microsserviços'],o:['Webhooks','JasperReports','Processamento em lote']},
+  {t:'Dados e mensageria',k:['Oracle','PL/SQL'],o:['PostgreSQL','Apache Kafka','RabbitMQ','Redis','Flyway']},
+  {t:'Segurança e integrações',k:['Azure AD / Entra ID','MFA','SharePoint'],o:['DocuSign','AWS S3']},
+  {t:'Infra, testes e front',k:['Git','JUnit 5'],o:['Docker','Thymeleaf','Bootstrap','JavaScript','JSF e PrimeFaces']}
+];
+document.getElementById('skills').innerHTML=sk.map(g=>`<div><h3>${g.t}</h3><ul>${g.k.map(x=>`<li class="k">${x}</li>`).join('')}${g.o.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
